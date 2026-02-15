@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Babe 🌹</title>
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    overflow-x:hidden;
+    color:white;
+    text-align:center;
+    position:relative;
+    background: linear-gradient(-45deg, #0b0c2a, #1a1a40, #330033, #440044);
+    background-size: 400% 400%;
+    animation: gradientShift 30s ease infinite;
+}
+@keyframes gradientShift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+@keyframes twinkle {0%,100%{opacity:0.8;}50%{opacity:0.3;}}
+.star{position:fixed;background:white;border-radius:50%;opacity:0.8;animation:twinkle 2s infinite;}
+.section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:20px;transition:1s ease;}
+.hidden{ display:none; }
+@keyframes glowPulse {0%,100% { text-shadow: 0 0 10px #ff2e63,0 0 20px #ff2e63,0 0 30px #ff2e63; }50% { text-shadow: 0 0 20px #ff6b9a,0 0 40px #ff6b9a,0 0 60px #ff6b9a; }}
+.cover-title{font-size:48px;font-weight:bold;animation:fadeIn 2s ease forwards, glowPulse 2s ease-in-out infinite;}
+.cover-sub{font-size:18px;margin-top:15px;max-width:90%;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+.btn{padding:15px 35px;font-size:18px;border-radius:50px;border:none;cursor:pointer;margin:12px;font-weight:bold;transition:0.4s;}
+.primary-btn{background:white;color:#ff2e63;box-shadow:0 0 20px rgba(255,255,255,0.9);}
+.primary-btn:hover{transform:scale(1.05);background:#ff2e63;color:white;box-shadow:0 0 40px #ff2e63;}
+.dark-btn{background:#222;color:white;position:relative;}
+h1{font-size:36px;margin-top:15px;animation:glowPulse 2s ease-in-out infinite;}
+#typewriter{max-width:95%;font-size:18px;line-height:1.6;min-height:150px;margin:15px 0;animation:glowPulse 3s ease-in-out infinite alternate;}
+.card{background:rgba(255,255,255,0.2);margin:10px;padding:15px;border-radius:15px;width:90%;backdrop-filter:blur(8px);}
+.floating-heart{position:fixed;top:-10%;font-size:20px;pointer-events:none;z-index:10;animation:floatDown linear forwards;user-select:none;}
+@keyframes floatDown{0% { transform: translateY(0) rotate(0deg); opacity:1; }100% { transform: translateY(110vh) rotate(360deg); opacity:0; }}
+.sparkle{position:absolute;font-size:16px;pointer-events:none;user-select:none;animation:pop 0.6s forwards;}
+@keyframes pop{0%{transform:scale(0);opacity:1;}50%{transform:scale(1.5);}100%{transform:scale(1);opacity:0;}}
+.sparkParticle{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;background:white;opacity:0.8;animation:particleFloat linear forwards;}
+@keyframes particleFloat{0% { transform: translate(0,0) scale(1); opacity:1; }100% { transform: translate(calc(-50px + 100px*var(--randX)), -100px - 50px*var(--randY)) scale(0); opacity:0; }}
+canvas{position:fixed;top:0;left:0;pointer-events:none;width:100%;height:100%;}
+@media (max-width: 768px){
+    .cover-title{ font-size:36px; }
+    .cover-sub{ font-size:16px; }
+    h1{ font-size:28px; }
+    #typewriter{ font-size:16px; min-height:130px; }
+    .btn{ padding:12px 30px; font-size:16px; }
+    .card{ width:95%; padding:12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="coverMusic" preload="auto" loop></audio>
+<audio id="mainMusic" preload="auto" loop></audio>
+
+<!-- COVER -->
+<div id="cover" class="section">
+    <div class="cover-title">For My Beautiful Babe 🌹</div>
+    <div class="cover-sub">I built something special for the woman who owns my heart.</div>
+    <button class="btn primary-btn" onclick="openLove()">Open My Heart 💌</button>
+</div>
+
+<!-- MAIN PAGE -->
+<div id="mainPage" class="section hidden">
+<h1>You Are My Forever 🌹</h1>
+<div class="message" id="typewriter"></div>
+
+<div class="card">✨ Intelligent – Your mind shines brighter than anything.</div>
+<div class="card">💪 Strong – You face life with courage and grace.</div>
+<div class="card">💖 Kind – Your heart is pure and full of warmth.</div>
+<div class="card">👑 Confident – You carry yourself like a queen.</div>
+<div class="card">🌹 Authentic – With you, everything feels real and beautiful.</div>
+
+<h2 style="margin-top:20px;">Will you be mine forever, Beib 💍🌹</h2>
+<button id="yesBtn" class="btn primary-btn" onclick="celebrate()">YES ❤️</button>
+<button id="noBtn" class="btn dark-btn" onmouseover="moveNo()">NO 😅</button>
+
+<p style="margin-top:20px;font-size:16px;">
+Forever Yours,<br><strong>Jeremy ❤️</strong>
+</p>
+</div>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+// Twinkling stars
+for(let i=0;i<100;i++){
+    let star=document.createElement("div");
+    star.classList.add("star");
+    star.style.width=Math.random()*3+1+"px";
+    star.style.height=star.style.width;
+    star.style.top=Math.random()*100+"vh";
+    star.style.left=Math.random()*100+"vw";
+    star.style.animationDuration=(Math.random()*3+1)+"s";
+    document.body.appendChild(star);
+}
+
+// Music setup
+const coverAudio = document.getElementById("coverMusic");
+const mainAudio = document.getElementById("mainMusic");
+
+// Assign music files (ensure they're in same folder)
+coverAudio.src = "song1.mp3"; 
+mainAudio.src = "song1.mp3"; 
+
+// Love message
+const text=`Babe, loving you has been the most beautiful chapter of my life.
+From the moment you came into my world, everything felt brighter.
+Your smile heals me.
+Your voice calms me.
+Your presence feels like home.
+You inspire me with your strength, your intelligence,
+your kindness, and your confidence.
+In every lifetime, in every universe,
+I would still choose you.
+You are my peace.
+You are my happiness.
+You are my forever.`;
+
+// Typewriter effect
+let i=0;
+function typeWriter(){
+    if(i<text.length){
+        document.getElementById("typewriter").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typeWriter,35);
+    }
+}
+
+// Open page
+let heartInterval, particleInterval; // prevent multiple intervals
+function openLove(){
+    document.getElementById("cover").classList.add("hidden");
+    document.getElementById("mainPage").classList.remove("hidden");
+
+    // Stop cover music and play main page music
+    coverAudio.pause();
+    mainAudio.play().catch(()=>{});
+
+    typeWriter();
+    heartInterval = setInterval(createHeart,400);
+    particleInterval = setInterval(createMagicParticles,600);
+
+    // Disable button to prevent multiple intervals
+    document.querySelector(".primary-btn").disabled = true;
+}
+
+// Floating hearts
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("floating-heart");
+    heart.innerHTML=Math.random()>0.5?"❤️":"🌹";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=Math.random()*25+15+"px";
+    heart.style.animationDuration=Math.random()*5+6+"s";
+    heart.style.transform=`rotate(${Math.random()*360}deg)`;
+    heart.style.color=`hsl(${Math.random()*360},100%,70%)`;
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),12000);
+}
+
+// Floating magical spark particles
+function createMagicParticles(){
+    const particle=document.createElement("div");
+    particle.classList.add("sparkParticle");
+    particle.style.left=(window.innerWidth/2 + (Math.random()*300-150))+"px";
+    particle.style.top=(window.innerHeight/3 + (Math.random()*100-50))+"px";
+    particle.style.setProperty('--randX', Math.random());
+    particle.style.setProperty('--randY', Math.random());
+    document.body.appendChild(particle);
+    setTimeout(()=>particle.remove(),2000);
+}
+
+// Move NO button (constrain inside viewport)
+function moveNo(){
+    const btn=document.getElementById("noBtn");
+    btn.style.position="absolute";
+    btn.style.top=Math.random()*(window.innerHeight - btn.offsetHeight)+"px";
+    btn.style.left=Math.random()*(window.innerWidth - btn.offsetWidth)+"px";
+}
+
+// Fireworks
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+window.addEventListener('resize', ()=>{
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+
+let particles=[];
+function triggerFireworks(){
+    const cx=Math.random()*canvas.width;
+    const cy=Math.random()*canvas.height*0.6+canvas.height*0.2;
+    for(let i=0;i<120;i++){
+        const hue=Math.random()*360;
+        particles.push({
+            x:cx,
+            y:cy,
+            radius:Math.random()*4,
+            color:`hsl(${hue},100%,50%)`,
+            speedX:(Math.random()-0.5)*7,
+            speedY:(Math.random()-0.5)*7,
+            alpha:1
+        });
+    }
+    animateFireworks();
+}
+function animateFireworks(){
+    ctx.fillStyle='rgba(11,12,42,0.2)';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    for(let i = particles.length - 1; i >= 0; i--){
+        let p = particles[i];
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fillStyle=`hsla(${Math.random()*360},100%,50%,${p.alpha})`;
+        ctx.shadowBlur=12;
+        ctx.shadowColor=p.color;
+        ctx.fill();
+        p.x+=p.speedX;
+        p.y+=p.speedY;
+        p.radius*=0.96;
+        p.alpha*=0.96;
+        if(p.radius<0.5) particles.splice(i,1);
+    }
+    if(particles.length>0) requestAnimationFrame(animateFireworks);
+}
+
+// Sparkles on click/tap
+document.body.addEventListener("click", e=>{
+    for(let s=0;s<5;s++){
+        const sparkle=document.createElement("div");
+        sparkle.classList.add("sparkle");
+        sparkle.style.left=e.clientX + (Math.random()*40-20) + "px";
+        sparkle.style.top=e.clientY + (Math.random()*40-20) + "px";
+        sparkle.innerHTML="✨";
+        sparkle.style.fontSize=Math.random()*16+8+"px";
+        sparkle.style.color=`hsl(${Math.random()*360},100%,70%)`;
+        document.body.appendChild(sparkle);
+        setTimeout(()=>sparkle.remove(),600);
+    }
+});
+
+// Celebrate button
+function celebrate(){
+    alert("Babe 🌹 You just made me the happiest man alive! Thanks for Always keeping me busy when am tired 🌹 ");
+    triggerFireworks();
+    setInterval(triggerFireworks,5000);
+}
+</script>
+</body>
+</html>
